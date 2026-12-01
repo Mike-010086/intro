@@ -1,0 +1,178 @@
+:root {
+  --bg: #EDE8DE;
+  --bg-raise: #F7F3EA;
+  --bg-tint: #E2DBCE;
+  --ink: #241F18;
+  --ink-soft: #3F3A32;
+  --muted: #6A6458;
+  --line: #D2CBBC;
+  --accent: #3F5340;
+  --accent-hover: #2E3E2F;
+  --sample: #7A3E24;
+  --font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", serif;
+  --font-sans: "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --radius: 6px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-underline-offset: 0.18em; }
+a:hover { color: var(--accent-hover); }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+img { max-width: 100%; height: auto; display: block; }
+
+.wrap { width: min(100% - 2rem, 68rem); margin-inline: auto; }
+.wrap-narrow { width: min(100% - 2rem, 42rem); margin-inline: auto; }
+
+.sample-banner {
+  background: var(--sample);
+  color: #F7F3EA;
+  font-size: 0.875rem;
+  letter-spacing: 0.02em;
+  padding: 10px 16px;
+  text-align: center;
+}
+.sample-banner a { color: #F7F3EA; }
+
+.site-header {
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 92%, white);
+}
+.site-header .inner {
+  width: min(100% - 2rem, 68rem);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+}
+.brand {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.125rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+.nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.nav a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.9375rem;
+}
+.nav a:hover { color: var(--ink); }
+
+.hero { padding: 64px 0 72px; }
+.hero p.kicker {
+  margin: 0 0 16px;
+  color: var(--sample);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.hero h1 {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: clamp(2rem, 4.4vw, 3rem);
+  line-height: 1.28;
+  margin: 0 0 20px;
+  max-width: 16em;
+}
+.lede { color: var(--ink-soft); max-width: 38em; margin: 0 0 28px; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: var(--radius);
+  text-decoration: none;
+  font-weight: 500;
+  background: var(--accent);
+  color: #F7F3EA;
+  border: 1px solid transparent;
+}
+.btn:hover { background: var(--accent-hover); color: #F7F3EA; }
+
+.section { padding: 56px 0; border-top: 1px solid var(--line); }
+.section h2 {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  margin: 0 0 24px;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px 48px;
+}
+@media (min-width: 800px) {
+  .split { grid-template-columns: 1fr 1fr 1fr; }
+}
+.card h3 {
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  margin: 0 0 8px;
+}
+.card p { margin: 0; color: var(--ink-soft); }
+
+.hours {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+}
+.hours th, .hours td {
+  text-align: left;
+  padding: 12px 12px 12px 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.hours th { font-weight: 600; width: 8em; }
+.hours td { color: var(--ink-soft); }
+
+.note {
+  margin-top: 20px;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 28px 0 48px;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero { padding: 40px 0 48px; }
+  .section { padding: 40px 0; }
+  .site-header .inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    min-height: 0;
+    padding: 10px 0 6px;
+  }
+  .nav { width: 100%; justify-content: space-between; }
+}
