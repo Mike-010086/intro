@@ -2,6 +2,8 @@
 
 Mike 的落地页、个人作品集和小型信息站介绍。联系邮箱：2966490599c@gmail.com。
 
+新会话先读 `AGENTS.md`。
+
 线上页面：
 
 - https://mike-010086.github.io/intro/
